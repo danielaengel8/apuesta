@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Apuesta Elecciones 2025</title>
+<style>
+body { font-family: Arial, sans-serif; margin: 20px; }
+label { display: block; margin-top: 12px; }
+input { padding: 6px; width: 250px; }
+button { margin-top: 20px; padding: 10px 14px; cursor: pointer; }
+</style>
+</head>
+
+<body>
+<h2>Apuesta Elecciones 2025</h2>
+
+<form id="apuestaForm">
+
+<!-- Nombre -->
+<label>Tu nombre:
+  <input type="text" name="nombre" required>
+</label>
+
+<!-- 1. Franco Parisi -->
+<label>1. Franco Parisi Fernández (%):
+  <input type="number" name="Franco Parisi Fernández" min="0" max="100" required>
+</label>
+
+<!-- 2. Jeannette Jara -->
+<label>2. Jeannette Jara Román (%):
+  <input type="number" name="Jeannette Jara Román" min="0" max="100" required>
+</label>
+
+<!-- 3. Marco Enríquez-Ominami -->
+<label>3. Marco Antonio Enríquez – Ominami Gumucio (%):
+  <input type="number" name="Marco Enríquez-Ominami" min="0" max="100" required>
+</label>
+
+<!-- 4. Johannes Kaiser -->
+<label>4. Johannes Kaiser Barents – Von Hohenhagen (%):
+  <input type="number" name="Johannes Kaiser" min="0" max="100" required>
+</label>
+
+<!-- 5. José Antonio Kast -->
+<label>5. José Antonio Kast Rist (%):
+  <input type="number" name="José Antonio Kast" min="0" max="100" required>
+</label>
+
+<!-- 6. Eduardo Artés -->
+<label>6. Eduardo Antonio Artés Brichetti (%):
+  <input type="number" name="Eduardo Artés" min="0" max="100" required>
+</label>
+
+<!-- 7. Evelyn Matthei -->
+<label>7. Evelyn Matthei Fornet (%):
+  <input type="number" name="Evelyn Matthei" min="0" max="100" required>
+</label>
+
+<!-- 8. Harold Mayne-Nicholls -->
+<label>8. Harold Mayne-Nicholls Secul (%):
+  <input type="number" name="Harold Mayne-Nicholls" min="0" max="100" required>
+</label>
+
+<button type="submit">Enviar apuesta</button>
+</form>
+
+<p id="mensaje"></p>
+
+<script>
+const form = document.getElementById("apuestaForm");
+const mensaje = document.getElementById("mensaje");
+
+form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const data = Object.fromEntries(new FormData(form));
+
+    const respuesta = await fetch("http://localhost:3000/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+    });
+
+    if (respuesta.ok) {
+        mensaje.textContent = "🎉 Tu apuesta fue guardada con éxito.";
+        form.reset();
+    } else {
+        mensaje.textContent = "❌ Error al enviar. Intenta nuevamente.";
+    }
+});
+</script>
+
+</body>
+</html>
